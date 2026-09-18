@@ -14,3 +14,8 @@ font-feature = -dlig
 # keybind = performable:ctrl+k=goto_split:up
 # keybind = performable:ctrl+h=goto_split:left
 # keybind = performable:ctrl+l=goto_split:right
+
+keybind = opt+h=goto_split:left
+keybind = opt+j=goto_split:bottom	
+keybind = opt+k=goto_split:top
+keybind = opt+l=goto_split:right

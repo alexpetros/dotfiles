@@ -28,8 +28,8 @@ vim.lsp.enable('ts_ls')
 
 vim.diagnostic.config({ virtual_text = false })
 vim.keymap.set('n', '<space>e', vim.diagnostic.open_float)
-vim.keymap.set('n', '[d', vim.diagnostic.goto_prev)
-vim.keymap.set('n', ']d', vim.diagnostic.goto_next)
+vim.keymap.set('n', 'gpd', vim.diagnostic.goto_prev)
+vim.keymap.set('n', 'gnd', vim.diagnostic.goto_next)
 -- vim.keymap.set('n', '<space>q', vim.diagnostic.setloclist)
 
 -- Use LspAttach autocommand to only map the following keys

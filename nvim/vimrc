@@ -214,11 +214,31 @@ color dracula
 set grepprg=rg\ --vimgrep\ --smart-case\ --follow
 
 """" FZF search commands
-nnoremap <C-p> <CMD>:Telescope find_files<CR>
-nnoremap <C-f> <CMD>:Telescope live_grep<CR>
-nnoremap <C-g> <CMD>:Telescope lsp_workspace_symbols<CR>
+nnoremap <D-p> <CMD>:Telescope find_files<CR>
+nnoremap <D-S-f> <CMD>:Telescope live_grep<CR>
+nnoremap <D-g> <CMD>:Telescope lsp_workspace_symbols<CR>
 nnoremap gr <CMD>:Telescope lsp_references<CR>
 
 " nnoremap <C-f> :grep<space>
 imap <C-f> <ESC><C-f>
 
+" Escape/unescape & < > HTML entities in range (default current line).
+" https://vim.fandom.com/wiki/HTML_entities
+function! HtmlEntities(line1, line2, action)
+  let search = @/
+  let range = 'silent ' . a:line1 . ',' . a:line2
+  if a:action == 0  " must convert &amp; last
+    execute range . 'sno/&lt;/</eg'
+    execute range . 'sno/&gt;/>/eg'
+    execute range . 'sno/&amp;/&/eg'
+  else              " must convert & first
+    execute range . 'sno/&/&amp;/eg'
+    execute range . 'sno/</&lt;/eg'
+    execute range . 'sno/>/&gt;/eg'
+  endif
+  nohl
+  let @/ = search
+endfunction
+command! -range -nargs=1 Entities call HtmlEntities(<line1>, <line2>, <args>)
+noremap <silent> <Leader>h :Entities 0<CR>
+noremap <silent> <Leader>H :Entities 1<CR>
