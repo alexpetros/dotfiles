@@ -1,0 +1,19 @@
+[editor]
+line-number = "relative"
+mouse = false
+
+[editor.soft-wrap]
+enable = true
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[keys.normal]
+Cmd-s = ":w"
+C-j = "half_page_down"
+C-k = "half_page_up"
+
+[keys.insert.j]
+k = "normal_mode" # Maps `jk` to exit insert mode

@@ -13,6 +13,7 @@ inoremap <Esc><BS> <C-w>
 cnoremap <Esc><BS> <C-w>
 
 inoremap jk <ESC>
+inoremap <M--> –
 inoremap <M-S--> —
 
 let mapleader = ","
@@ -66,15 +67,17 @@ autocmd BufNewFile,BufRead *.pl set filetype=prolog
 
 "" unfamiliar comment types extensions
 autocmd FileType templ setlocal commentstring=//\ %s
+autocmd FileType ledger,hog setlocal commentstring=#\ %s
 
 """" tab settings
 set expandtab tabstop=8 shiftwidth=2 softtabstop=2 smarttab
 
 """" syntax-specific settings
-set textwidth=100
-set colorcolumn=+1
+" set textwidth=100
+set colorcolumn=100
+" set colorcolumn=+1
 autocmd FileType python,java,sql setlocal softtabstop=4 shiftwidth=4
-autocmd FileType html,markdown,text,tex setlocal spell
+autocmd FileType html,markdown,text,tex,typst setlocal spell
 autocmd FileType scheme setlocal lisp
 autocmd FileType gitcommit setlocal textwidth=72
 autocmd FileType javascript nnoremap <buffer> <localleader>c I//<esc>

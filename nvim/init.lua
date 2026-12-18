@@ -13,6 +13,9 @@ vim.lsp.config('rust_analyzer', {
               command = "clippy",
               ignore = { "unused_imports" }
             },
+            -- cargo = {
+            --   features = "all"
+            -- },
             diagnostics = { enable = true },
             imports = {
               granularity = { group = "item" }
@@ -20,8 +23,10 @@ vim.lsp.config('rust_analyzer', {
         }
     }
 })
+-- vim.lsp.config('ts_ls', {
+--   path = '/opt/homebrew/bin/typescript-language-server'
+-- })
 vim.lsp.enable('rust_analyzer')
-
 vim.lsp.enable('ts_ls')
 
 -- vim.lsp.enable('gopls')
